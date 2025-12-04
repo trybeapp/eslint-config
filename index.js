@@ -1,6 +1,7 @@
 import eslint from '@eslint/js'
 import stylisticPlugin from '@stylistic/eslint-plugin'
 import eslintComments from 'eslint-plugin-eslint-comments'
+import i18next from 'eslint-plugin-i18next'
 import importPlugin from 'eslint-plugin-import'
 import jsoncPlugin from 'eslint-plugin-jsonc'
 import jsxA11yPlugin from 'eslint-plugin-jsx-a11y'
@@ -62,7 +63,11 @@ export default class Config {
 
     // Rule overrides
     {
+      files: ['**/*.{js,jsx,cjs,mjs,ts,tsx}'],
       rules: {
+        '@stylistic/arrow-parens': [2, 'always'],
+        '@stylistic/jsx-max-props-per-line': [2],
+        '@stylistic/quote-props': [2, 'as-needed'],
         '@typescript-eslint/no-unused-vars': [
           'warn',
           {
@@ -97,8 +102,6 @@ export default class Config {
         }],
         'object-property-newline': [2],
         'unicorn/filename-case': [0], // Some files are PascalCase, we're happy with this
-        '@stylistic/jsx-max-props-per-line': [2],
-        '@stylistic/quote-props': [2, 'as-needed'],
       },
     },
   ]
@@ -107,6 +110,14 @@ export default class Config {
 
   build() {
     return this._builtConfig
+  }
+
+  withI18Next() {
+    this._builtConfig = [
+      ...this._builtConfig,
+      i18next.configs['flat/recommended'],
+    ]
+    return this
   }
 
   withReact() {
@@ -137,7 +148,7 @@ export default class Config {
         },
       },
 
-      reactHooksPlugin.configs['flat/recommended'],
+      reactHooksPlugin.configs.flat.recommended,
 
       jsxA11yPlugin.flatConfigs.recommended,
     ]
